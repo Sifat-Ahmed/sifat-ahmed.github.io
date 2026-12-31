@@ -31,6 +31,7 @@
   <link rel="icon" href="{{ '/favicons/favicon-32x32.png' | relative_url }}">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="{{ '/css/blog.css' | relative_url }}">
+  <script src="{{ '/js/blog.js' | relative_url }}" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">{{ ui.skip }}</a>
@@ -48,6 +49,7 @@
   </header>
 
   <div class="layout">
+    {% include blog-sidebar.html %}
     <main id="main">
       <div class="utility">
         <div class="crumbs">
@@ -74,7 +76,10 @@
       {% if is_post %}
         <article>
           <h1>{{ page.title | escape }}</h1>
-          <div class="meta">{% include blog-date.html date=page.date %}</div>
+          <div class="meta">
+            {% include blog-icon.html name="calendar" %}
+            {% include blog-date.html date=page.date %}
+          </div>
           {% if page.image %}
             <img class="hero" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}">
           {% endif %}

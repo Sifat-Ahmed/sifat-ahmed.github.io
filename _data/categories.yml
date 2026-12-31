@@ -5,7 +5,11 @@
     - { id: machine-learning, en: Machine Learning, bn: মেশিন লার্নিং }
     - { id: deep-learning, en: Deep Learning, bn: ডিপ লার্নিং }
     - { id: computer-vision, en: Computer Vision, bn: কম্পিউটার ভিশন }
-    - { id: nlp, en: Natural Language Processing, bn: প্রাকৃতিক ভাষা প্রক্রিয়াকরণ }
+    - {
+        id: nlp,
+        en: Natural Language Processing,
+        bn: প্রাকৃতিক ভাষা প্রক্রিয়াকরণ,
+      }
 - id: research
   en: Research
   bn: গবেষণা

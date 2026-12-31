@@ -69,5 +69,15 @@ Dir.mktmpdir("blog-check") do |dir|
     xml = Nokogiri::XML(File.read(File.join(@output, "sitemap.xml"))) { |c| c.strict }
     check(xml.text.include?("https://sifat-ahmed.com/blog/bn/ful/"), "Sitemap entry")
     puts "Archive, language, translation, date, Markdown and sitemap checks passed."
+
+    tree = flower.at_css("aside")
+    check(tree, "Missing sidebar")
+    check(tree.at_css('details[open] details[open] a[aria-current="page"][href="/blog/bn/ful/"]'), "Current post path")
+    check(tree.text.include?("মেশিন লার্নিং") && tree.text.include?("শুধু বাংলা"), "Bengali topic and title")
+    check(!tree.text.include?("প্রবন্ধ"), "Empty topic shown")
+    check(!en.at_css("aside").text.include?("Python"), "Empty English topic shown")
+    check(en.at_css('aside a[aria-current="page"][href="/blog/"]'), "Archive selection")
+    check(Nokogiri::HTML5(File.read("navbar.html")).at_css('a[href="/blog/"]'), "Portfolio blog link")
+    puts "Sidebar, navigation and active article checks passed."
   end
 end

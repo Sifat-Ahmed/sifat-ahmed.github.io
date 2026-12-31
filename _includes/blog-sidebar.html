@@ -1,0 +1,62 @@
+<aside>
+  <details class="sidebar" open>
+    <summary class="tree-head" data-show="{{ ui.show }}" data-hide="{{ ui.hide }}">
+      <span>{{ ui.categories }}</span>
+      {% include blog-icon.html name="sidebar" %}
+    </summary>
+    <nav class="tree" aria-label="{{ ui.categories }}">
+      <a class="root-row all" href="{{ ui.archive | relative_url }}" {% unless is_post %}aria-current="page"{% endunless %}>
+        {% include blog-icon.html name="all" %}
+        <span class="row-label">{{ ui.all }}</span>
+        <span class="count">{% include blog-number.html value=articles.size %}</span>
+      </a>
+      {% assign first_group = true %}
+      {% for group in site.data.categories %}
+        {% assign ids = group.topics | map: "id" %}
+        {% assign members = articles | where_exp: "article", "ids contains article.topic" %}
+        {% if members.size == 0 %}{% continue %}{% endif %}
+        {% assign expand_first = false %}
+        {% if first_group and is_post != true %}{% assign expand_first = true %}{% endif %}
+        <details class="group" data-branch="{{ group.id }}"
+          {% if ids contains page.topic or expand_first %}open{% endif %}>
+          <summary class="root-row">
+            {% include blog-icon.html name=group.id %}
+            <span class="row-label">
+              {% if group.id == 'ai' and lang == 'en' %}
+                <span class="long-label">{{ group[lang] | escape }}</span>
+                <span class="brief-label">AI &amp; ML</span>
+              {% else %}
+                {{ group[lang] | escape }}
+              {% endif %}
+            </span>
+            <span class="count">{% include blog-number.html value=members.size %}</span>
+            {% include blog-icon.html name="arrow" %}
+          </summary>
+          <div class="children">
+            {% for topic in group.topics %}
+              {% assign entries = members | where: "topic", topic.id %}
+              {% if entries.size == 0 %}{% continue %}{% endif %}
+              <details class="topic" data-branch="{{ group.id }}/{{ topic.id }}"
+                {% if page.topic == topic.id or expand_first %}open{% endif %}>
+                <summary class="child-row">
+                  <span class="row-label">{{ topic[lang] | escape }}</span>
+                  {% include blog-icon.html name="arrow" %}
+                </summary>
+                <div class="articles">
+                  {% for entry in entries %}
+                    <a class="post-row" href="{{ entry.url | relative_url }}"
+                      {% if entry.url == page.url %}aria-current="page"{% endif %}>
+                      {{ entry.sidebar_title | default: entry.title | escape }}
+                    </a>
+                  {% endfor %}
+                </div>
+              </details>
+              {% assign first_group = false %}
+              {% assign expand_first = false %}
+            {% endfor %}
+          </div>
+        </details>
+      {% endfor %}
+    </nav>
+  </details>
+</aside>
