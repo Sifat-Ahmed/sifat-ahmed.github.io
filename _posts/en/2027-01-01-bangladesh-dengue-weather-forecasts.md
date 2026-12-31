@@ -2,7 +2,7 @@
 title: "Does Weather Actually Help Predict Dengue Outbreaks in Bangladesh?"
 description: "A plain-English look at our study of 5 years of dengue hospitalizations across Bangladesh's 8 divisions—why weather data didn't consistently beat simple recent history, and how hidden forecasting choices can flip the winner."
 translation_key: bangladesh-dengue-weather
-topic: methods
+topic: research
 image: /img/blog/dengue-bangladesh-timeline.png
 image_alt: Bar chart of monthly dengue hospital admissions across Bangladesh from 2022 through November 2026, highlighting the historic 2023 surge and the sharp September to November 2026 resurgence
 ---

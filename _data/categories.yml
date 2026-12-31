@@ -14,6 +14,7 @@
   en: Research
   bn: গবেষণা
   topics:
+    - { id: research, en: Research, bn: গবেষণা }
     - { id: methods, en: Research Methods, bn: গবেষণা পদ্ধতি }
     - { id: papers, en: Paper Reviews, bn: গবেষণাপত্র পর্যালোচনা }
 - id: code

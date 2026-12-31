@@ -36,12 +36,7 @@
             {% for topic in group.topics %}
               {% assign entries = members | where: "topic", topic.id %}
               {% if entries.size == 0 %}{% continue %}{% endif %}
-              <details class="topic" data-branch="{{ group.id }}/{{ topic.id }}"
-                {% if page.topic == topic.id or expand_first %}open{% endif %}>
-                <summary class="child-row">
-                  <span class="row-label">{{ topic[lang] | escape }}</span>
-                  {% include blog-icon.html name="arrow" %}
-                </summary>
+              {% if topic.id == group.id and topic[lang] == group[lang] %}
                 <div class="articles">
                   {% for entry in entries %}
                     <a class="post-row" href="{{ entry.url | relative_url }}"
@@ -50,7 +45,23 @@
                     </a>
                   {% endfor %}
                 </div>
-              </details>
+              {% else %}
+                <details class="topic" data-branch="{{ group.id }}/{{ topic.id }}"
+                  {% if page.topic == topic.id or expand_first %}open{% endif %}>
+                  <summary class="child-row">
+                    <span class="row-label">{{ topic[lang] | escape }}</span>
+                    {% include blog-icon.html name="arrow" %}
+                  </summary>
+                  <div class="articles">
+                    {% for entry in entries %}
+                      <a class="post-row" href="{{ entry.url | relative_url }}"
+                        {% if entry.url == page.url %}aria-current="page"{% endif %}>
+                        {{ entry.sidebar_title | default: entry.title | escape }}
+                      </a>
+                    {% endfor %}
+                  </div>
+                </details>
+              {% endif %}
               {% assign first_group = false %}
               {% assign expand_first = false %}
             {% endfor %}
