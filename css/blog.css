@@ -452,7 +452,7 @@ html:lang(bn) .prose {
   font-size: 18px;
 }
 
-@media (width >=681px) {
+@media (min-width: 681px) {
   .layout:has(.sidebar:not([open])) {
     grid-template-columns: 40px minmax(0, 760px);
     justify-content: center;
@@ -473,7 +473,7 @@ html:lang(bn) .prose {
   }
 }
 
-@media (width >=681px) and (width <=1000px) {
+@media (min-width: 681px) and (max-width: 1000px) {
   .brief-label {
     display: inline;
   }
@@ -492,7 +492,7 @@ html:lang(bn) .prose {
   }
 }
 
-@media (width <=680px) {
+@media (max-width: 680px) {
   .bar {
     min-height: 0;
     flex-direction: column;

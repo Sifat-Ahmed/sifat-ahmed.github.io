@@ -110,6 +110,10 @@ Dir.mktmpdir("blog-check") do |dir|
 
     tree = flower.at_css("aside")
     check(tree, "Missing sidebar")
+    heading = tree.at_css(".tree-head")
+    %w[data-show data-hide].each do |attr|
+      check(heading[attr].include?(heading.at_css("span").text), "Missing visible Bengali label in #{attr}")
+    end
     check(tree.at_css('.group[open] .topic[open] a[aria-current="page"][href="/blog/bn/ful/"]'), "Current post path")
     check(tree.at_css(".all .count").text.strip == "২", "Bengali post count")
     check(tree.text.include?("মেশিন লার্নিং") && tree.text.include?("শুধু বাংলা"), "Bengali topic and title")
