@@ -1,0 +1,9 @@
+<time datetime="{{ include.date | date: '%Y-%m-%d' }}">
+  {%- if page.lang == 'bn' -%}
+    {%- assign month_index = include.date | date: '%m' | minus: 1 -%}
+    {%- capture bn_date -%}{{ include.date | date: '%-d' }} {{ ui.months[month_index] }} {{ include.date | date: '%Y' }}{%- endcapture -%}
+    {%- include blog-number.html value=bn_date -%}
+  {%- else -%}
+    {{- include.date | date: '%B %-d, %Y' -}}
+  {%- endif -%}
+</time>

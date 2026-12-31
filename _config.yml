@@ -1,0 +1,28 @@
+title: Sifat Ahmed
+url: https://sifat-ahmed.com
+baseurl: ""
+timezone: Asia/Tokyo
+future: false
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: blog
+      lang: en
+      topic: essays
+      permalink: /blog/:title/
+  - scope:
+      path: "_posts/bn"
+      type: posts
+    values:
+      lang: bn
+      permalink: /blog/bn/:title/
+exclude:
+  - README.md
+  - claude.md
+  - test
+  - docs
+  - Gemfile
+  - Gemfile.lock
+  - vendor

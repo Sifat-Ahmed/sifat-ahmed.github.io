@@ -1,0 +1,89 @@
+---
+---
+{% assign lang = page.lang %}
+{% assign ui = site.data.blog[lang] %}
+{% assign other = site.data.blog[ui.other] %}
+{% assign articles = site.posts | where: "lang", lang %}
+{% assign alternate = other.archive %}
+{% if page.collection == 'posts' %}
+  {% assign is_post = true %}
+  {% for category in site.data.categories %}
+    {% assign current_topic = category.topics | where: "id", page.topic | first %}
+    {% if current_topic %}{% break %}{% endif %}
+  {% endfor %}
+  {% if page.translation_key and page.translation_key != empty %}
+    {% assign translation = site.posts | where: "lang", ui.other | where: "translation_key", page.translation_key | first %}
+    {% if translation %}{% assign alternate = translation.url %}{% endif %}
+  {% endif %}
+{% endif %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · {{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: page.excerpt | default: ui.description | strip_html | strip | truncate: 160 | escape_once }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% if translation or is_post != true %}
+    <link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | absolute_url }}">
+    <link rel="alternate" hreflang="{{ ui.other }}" href="{{ alternate | absolute_url }}">
+  {% endif %}
+  <link rel="icon" href="{{ '/favicons/favicon-32x32.png' | relative_url }}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="{{ '/css/blog.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#main">{{ ui.skip }}</a>
+  <header class="mast">
+    <div class="bar">
+      <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <nav class="site-nav" aria-label="Portfolio">
+        <a lang="en" href="{{ '/index.html' | relative_url }}">About</a>
+        <a lang="en" href="{{ '/research.html' | relative_url }}">Research</a>
+        <a lang="en" href="{{ '/projects.html' | relative_url }}">Projects</a>
+        <a lang="en" href="{{ '/activities.html' | relative_url }}">Activities</a>
+        <a class="active" href="{{ ui.archive | relative_url }}">{{ ui.blog }}</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main id="main">
+      <div class="utility">
+        <div class="crumbs">
+          <a href="{{ ui.archive | relative_url }}">{{ ui.blog }}</a>
+          {% if current_topic %}
+            <span aria-hidden="true">›</span>
+            <span>{{ current_topic[lang] | escape }}</span>
+          {% endif %}
+        </div>
+        <nav class="locales" aria-label="{{ ui.language }}">
+          {% assign locales = "en,bn" | split: "," %}
+          {% for locale in locales %}
+            {% assign label = "English" %}
+            {% if locale == "bn" %}{% assign label = "বাংলা" %}{% endif %}
+            {% if locale == lang %}
+              <span lang="{{ locale }}" aria-current="true">{{ label }}</span>
+            {% else %}
+              <a lang="{{ locale }}" hreflang="{{ locale }}" href="{{ alternate | relative_url }}"
+                {% if is_post and translation == nil %}aria-label="{{ other.fallback }}" title="{{ other.fallback }}"{% endif %}>{{ label }}</a>
+            {% endif %}
+          {% endfor %}
+        </nav>
+      </div>
+      {% if is_post %}
+        <article>
+          <h1>{{ page.title | escape }}</h1>
+          <div class="meta">{% include blog-date.html date=page.date %}</div>
+          {% if page.image %}
+            <img class="hero" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}">
+          {% endif %}
+          <div class="prose">{{ content }}</div>
+        </article>
+      {% else %}
+        {% include blog-archive.html %}
+      {% endif %}
+    </main>
+  </div>
+</body>
+</html>
