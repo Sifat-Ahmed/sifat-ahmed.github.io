@@ -4,6 +4,23 @@
   const heading = sidebar.querySelector(".tree-head");
   const phone = window.matchMedia("(max-width: 680px)");
 
+  function savedState(key, fallback) {
+    try {
+      const saved = sessionStorage.getItem("blog:" + key);
+      return saved === null ? fallback : saved === "true";
+    } catch {
+      return fallback;
+    }
+  }
+
+  function remember(key, open) {
+    try {
+      sessionStorage.setItem("blog:" + key, String(open));
+    } catch {
+      // Storage may be blocked or full. The disclosures still work.
+    }
+  }
+
   function updateLabel() {
     const label = sidebar.open ? heading.dataset.hide : heading.dataset.show;
     heading.setAttribute("aria-label", label);
@@ -11,33 +28,23 @@
   }
 
   function matchLayout() {
-    sidebar.open = !phone.matches;
+    // Keep the article in view on phones without changing the desktop preference.
+    sidebar.open = !phone.matches && savedState("sidebar", true);
     updateLabel();
   }
 
   matchLayout();
   phone.addEventListener("change", matchLayout);
-  sidebar.addEventListener("toggle", updateLabel);
+  sidebar.addEventListener("toggle", () => {
+    if (!phone.matches) remember("sidebar", sidebar.open);
+    updateLabel();
+  });
 
   for (const branch of sidebar.querySelectorAll("[data-branch]")) {
-    const key = "blog:" + branch.dataset.branch;
-    // The current article takes priority over a collapsed branch from a previous page.
-    try {
-      const saved = sessionStorage.getItem(key);
-      if (saved !== null && !branch.querySelector('[aria-current="page"]')) {
-        branch.open = saved === "true";
-      }
-    } catch {
-      // Private browsing may block access to storage.
-      continue;
+    const key = branch.dataset.branch;
+    if (!branch.querySelector('[aria-current="page"]')) {
+      branch.open = savedState(key, branch.open);
     }
-
-    branch.addEventListener("toggle", () => {
-      try {
-        sessionStorage.setItem(key, String(branch.open));
-      } catch {
-        // Navigation is still available if storage is full.
-      }
-    });
+    branch.addEventListener("toggle", () => remember(key, branch.open));
   }
 })();

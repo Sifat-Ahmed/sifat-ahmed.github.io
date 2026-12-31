@@ -1,7 +1,16 @@
 <h1>{{ ui.all }}</h1>
 {% for post in articles %}
   <article class="listing">
-    <div class="meta">{% include blog-date.html date=post.date %}</div>
+    <div class="meta">
+      {% include blog-date.html date=post.date %}
+      {% for category in site.data.categories %}
+        {% assign topic_ids = category.topics | map: "id" %}
+        {% if topic_ids contains post.topic %}
+          <span aria-hidden="true">·</span> {{ category[lang] | escape }}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    </div>
     <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
     <p>{{ post.description | default: post.excerpt | strip_html | strip | truncatewords: 35 | escape_once }}</p>
   </article>

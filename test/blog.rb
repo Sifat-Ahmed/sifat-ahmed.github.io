@@ -58,6 +58,8 @@ Dir.mktmpdir("blog-check") do |dir|
     check(bn.at_css("main").text.include?("শুধু বাংলা"), "Missing standalone Bengali article")
     check(en.at_css('main a[href="/blog/forecast/"]'), "English archive link")
     check(bn.at_css('main a[href="/blog/bn/ful/"]'), "Bengali archive link")
+    check(en.css(".listing .meta").text.include?("Artificial Intelligence"), "English archive category")
+    check(bn.css(".listing .meta").text.include?("প্রোগ্রামিং"), "Bengali archive category")
     forecast = document("blog/forecast")
     flower = document("blog/bn/ful")
     check(forecast.at_css('main a[lang="bn"][href="/blog/bn/ful/"]'), "Translation by key")
@@ -72,7 +74,8 @@ Dir.mktmpdir("blog-check") do |dir|
 
     tree = flower.at_css("aside")
     check(tree, "Missing sidebar")
-    check(tree.at_css('details[open] details[open] a[aria-current="page"][href="/blog/bn/ful/"]'), "Current post path")
+    check(tree.at_css('.group[open] .topic[open] a[aria-current="page"][href="/blog/bn/ful/"]'), "Current post path")
+    check(tree.at_css(".all .count").text.strip == "২", "Bengali post count")
     check(tree.text.include?("মেশিন লার্নিং") && tree.text.include?("শুধু বাংলা"), "Bengali topic and title")
     check(!tree.text.include?("প্রবন্ধ"), "Empty topic shown")
     check(!en.at_css("aside").text.include?("Python"), "Empty English topic shown")
