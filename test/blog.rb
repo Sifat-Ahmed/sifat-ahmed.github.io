@@ -31,9 +31,45 @@ def build
   Jekyll::Site.new(config).process
 end
 
+# Check the author's own posts too. Jekyll can otherwise publish two posts
+# at the same URL or omit an article with an unknown topic from the sidebar.
+def check_content
+  config = Jekyll.configuration("source" => ROOT, "destination" => @output, "quiet" => true)
+  site = Jekyll::Site.new(config)
+  site.read
+  groups = site.data.fetch("categories")
+  topics = groups.flat_map { |group| group.fetch("topics") }
+  [groups, topics].each do |items|
+    ids = items.map { |item| item.fetch("id") }
+    check(ids.uniq == ids, "Duplicate category or topic ID in _data/categories.yml")
+    items.each { |item| %w[en bn].each { |lang| item.fetch(lang) } }
+  end
+
+  urls = { "/blog/" => "English archive", "/blog/bn/" => "Bengali archive" }
+  keys = {}
+  site.posts.docs.each do |article|
+    path = article.relative_path
+    lang = article.data.fetch("lang")
+    topic = article.data.fetch("topic")
+    check(path.start_with?("_posts/#{lang}/"), "Unexpected language folder for #{path}")
+    check(topics.any? { |t| t["id"] == topic }, "Unknown topic '#{topic}' in #{path}")
+    check(!urls.key?(article.url), "#{path} shares #{article.url} with #{urls[article.url]}")
+    urls[article.url] = path
+
+    key = article.data["translation_key"]
+    next if key.nil?
+
+    check(key.is_a?(String) && !key.strip.empty?, "Expected a translation key string in #{path}")
+    check(!keys.key?([lang, key]), "Duplicate #{lang} translation key '#{key}' in #{path}")
+    keys[[lang, key]] = path
+  end
+  puts "Post paths, categories and translation keys checked."
+end
+
 Dir.mktmpdir("blog-check") do |dir|
   @source = File.join(dir, "source")
   @output = File.join(dir, "site")
+  check_content
   FileUtils.mkdir_p(@source)
   %w[_config.yml _layouts _includes _data blog navbar.html sitemap.xml].each do |name|
     path = File.join(ROOT, name)
