@@ -1,0 +1,36 @@
+- id: ai
+  en: Artificial Intelligence
+  bn: কৃত্রিম বুদ্ধিমত্তা
+  topics:
+    - { id: machine-learning, en: Machine Learning, bn: মেশিন লার্নিং }
+    - { id: deep-learning, en: Deep Learning, bn: ডিপ লার্নিং }
+    - { id: computer-vision, en: Computer Vision, bn: কম্পিউটার ভিশন }
+    - {
+        id: nlp,
+        en: Natural Language Processing,
+        bn: প্রাকৃতিক ভাষা প্রক্রিয়াকরণ,
+      }
+- id: research
+  en: Research
+  bn: গবেষণা
+  topics:
+    - { id: methods, en: Research Methods, bn: গবেষণা পদ্ধতি }
+    - { id: papers, en: Paper Reviews, bn: গবেষণাপত্র পর্যালোচনা }
+- id: code
+  en: Programming
+  bn: প্রোগ্রামিং
+  topics:
+    - { id: python, en: Python, bn: পাইথন }
+    - { id: software, en: Software Engineering, bn: সফটওয়্যার প্রকৌশল }
+- id: japan
+  en: Life in Japan
+  bn: জাপানে জীবন
+  topics:
+    - { id: tokyo, en: Around Tokyo, bn: টোকিওর আশপাশে }
+    - { id: travel, en: Travel, bn: ভ্রমণ }
+- id: essays
+  en: Personal
+  bn: ব্যক্তিগত
+  topics:
+    - { id: essays, en: Essays, bn: প্রবন্ধ }
+    - { id: notes, en: Notes, bn: টুকরো কথা }
