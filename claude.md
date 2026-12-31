@@ -1,7 +1,7 @@
 # Project Guidance: sifat-ahmed.github.io
 
 ## Overview
-This is a static personal website hosted on GitHub Pages. It is built from plain HTML, CSS, and JavaScript, with shared navbar/footer includes and a Unity WebGL game page. There is no build system or package manager. Changes are made by editing files directly in the repository.
+GitHub Pages serves this personal site from `master`. The portfolio uses plain HTML, CSS, and JavaScript with shared navbar/footer includes and a Unity WebGL game page. Jekyll builds the bilingual blog and the sitemap. See [README.md](README.md) for local checks and publishing.
 
 ## Site Structure
 - Root HTML pages:
@@ -33,7 +33,13 @@ All main pages include:
 - `js/w3data.js` and `w3IncludeHTML()` to load `navbar.html` and `footer.html`.
 - `js/main.js` for common UI interactions.
 
-When adding new pages, follow the same pattern to keep styling and navigation consistent.
+When adding portfolio pages, follow the same pattern to keep styling and navigation consistent.
+
+## Blog
+- English and Bengali posts live in `_posts/en/` and `_posts/bn/`. Folder defaults in `_config.yml` select the language and URL.
+- `_layouts/blog.html` and `_includes/blog-*.html` render the archives and articles. Keep the portfolio links in this layout aligned with `navbar.html`.
+- Keep blog styling and disclosure behavior in `css/blog.css` and `js/blog.js`. These files are loaded only by the blog.
+- `_data/categories.yml` defines category and topic labels. `_data/blog.yml` holds the translated interface text.
 
 ## Navigation and Page Activation
 - Navbar is defined in `navbar.html`.
@@ -78,12 +84,11 @@ When adding new pages, follow the same pattern to keep styling and navigation co
 ## SEO and Hosting
 - `CNAME` points the site to `sifat-ahmed.com` for GitHub Pages.
 - `robots.txt` allows all crawlers and links to the sitemap.
-- `sitemap.xml` currently lists only the homepage and is outdated.
-  - Update it if you add pages or want accurate indexing.
+- `sitemap.xml` lists portfolio pages and blog archives explicitly. Jekyll adds published posts at build time.
 - `.htaccess` enforces HTTPS on servers that support it (not used by GitHub Pages).
 
 ## External Dependencies
-These are loaded from CDNs on each page:
+The portfolio pages load these dependencies from CDNs:
 - Bootstrap 3.4.1 CSS and JS.
 - jQuery 3.3.1.
 - jQuery UI theme CSS.
@@ -110,7 +115,7 @@ If you need offline hosting, download these assets and update the references.
 
 ## Known Issues and Checks
 - `vitae.html` contains a line of unreadable characters; confirm if this is intentional.
-- `sitemap.xml` is outdated (lastmod 2019). Consider updating.
+- Run `ruby test/blog.rb` when changing blog content or layouts.
 - Mixed use of absolute (`/android-icon-192x192.png`) and relative favicon paths across pages. Keep consistent if you edit.
 
 ## Quick Reference
